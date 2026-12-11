@@ -84,6 +84,13 @@ jobs:
             git -C app/libraries/audio-core fetch --no-tags origin "${AUDIO_CORE_COMMIT}"
           fi
           git -C app/libraries/audio-core checkout --detach "${AUDIO_CORE_COMMIT}"
+          # Fix enum formatting for the pinned fmt version used by Android builds.
+          for source in \
+            app/libraries/audio-core/renderer/command/data_source/adpcm.cpp \
+            app/libraries/audio-core/renderer/command/data_source/pcm_float.cpp \
+            app/libraries/audio-core/renderer/command/data_source/pcm_int16.cpp; do
+            sed -i 's/processor.target_sample_rate, src_quality);/processor.target_sample_rate, static_cast<int>(src_quality));/g' "$source"
+          done
 
       - name: Set up Java 17 and Gradle cache
         uses: actions/setup-java@v4
