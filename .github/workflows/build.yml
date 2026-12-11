@@ -20,7 +20,6 @@ jobs:
       - name: Git Checkout
         uses: actions/checkout@v4
         with:
-          # Restore cached submodule repositories before initializing them below.
           submodules: false
 
       - name: Restore Git submodule repositories
@@ -38,11 +37,6 @@ jobs:
 
       - name: Pin Submodules
         run: |
-          # The code is adapted to the latest submodule APIs (libadrenotools master, fmt 12, thread-pool v5,
-          # Vulkan-Hpp with vulkan_format_traits.hpp, ...), but the recorded gitlinks are stale, so every
-          # submodule is fetched at its pinned commit here. mbedtls intentionally stays on its gitlink: the
-          # latest mbedtls moved its crypto headers into TF-PSA-Crypto and updating it is a separate migration.
-          # dynarmic and audio-core are pinned by the JIT step below.
           pin() {
             git -C "$1" fetch origin "$2" || git -C "$1" fetch origin '+refs/heads/*:refs/remotes/origin/*'
             git -C "$1" checkout "$2"
@@ -60,7 +54,7 @@ jobs:
           pin app/libraries/boost 3add7bd2d5af43a5332d4076bb87fd717824b7d6
           pin app/libraries/range 5ba39112d2eafbb3c851a16a537f29b445022998
           pin app/libraries/sirit 4ab79a8c023aa63caaa93848b09b9fe8b183b1a9
-          pin app/libraries/shader-compiler d609fa24be5fdf99063573c18b3262936251f677
+          pin app/libraries/shader-compiler 350436df0ec5bc2ed4dcc5661787b6f84f61d094
           pin app/libraries/adrenotools 8fae8ce254dfc1344527e05301e43f37dea2df80
           pin app/libraries/robin-map 91362aab8f2c63ef90bf7c21fb2c3283ded5ae48
           pin app/libraries/thread-pool bd4533f1f70c2b975cbd5769a60d8eaaea1d2233
@@ -76,7 +70,6 @@ jobs:
         run: |
           DYNARMIC_COMMIT=993d166d13e8639fbbea21f7eb98c684ad1e2bcc
           AUDIO_CORE_COMMIT=cbb6669d5088c07a3f1092eef0cba0a1248429de
-
           if [ ! -d app/libraries/dynarmic/.git ]; then
             rm -rf app/libraries/dynarmic
             git clone --filter=blob:none https://github.com/strato-emu/dynarmic.git app/libraries/dynarmic
@@ -87,7 +80,6 @@ jobs:
           git -C app/libraries/dynarmic checkout --detach "${DYNARMIC_COMMIT}"
           git -C app/libraries/dynarmic submodule sync --recursive
           git -C app/libraries/dynarmic submodule update --init --recursive --jobs 4
-
           if ! git -C app/libraries/audio-core cat-file -e "${AUDIO_CORE_COMMIT}^{commit}" 2>/dev/null; then
             git -C app/libraries/audio-core fetch --no-tags origin "${AUDIO_CORE_COMMIT}"
           fi
