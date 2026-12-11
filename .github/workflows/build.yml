@@ -60,7 +60,7 @@ jobs:
           pin app/libraries/boost 3add7bd2d5af43a5332d4076bb87fd717824b7d6
           pin app/libraries/range 5ba39112d2eafbb3c851a16a537f29b445022998
           pin app/libraries/sirit 4ab79a8c023aa63caaa93848b09b9fe8b183b1a9
-          pin app/libraries/shader-compiler a478d7628a4cf0fc30d4145062f57df6a792c7a0
+          pin app/libraries/shader-compiler d609fa24be5fdf99063573c18b3262936251f677
           pin app/libraries/adrenotools 8fae8ce254dfc1344527e05301e43f37dea2df80
           pin app/libraries/robin-map 91362aab8f2c63ef90bf7c21fb2c3283ded5ae48
           pin app/libraries/thread-pool bd4533f1f70c2b975cbd5769a60d8eaaea1d2233
