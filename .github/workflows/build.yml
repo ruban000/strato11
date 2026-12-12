@@ -92,6 +92,7 @@ jobs:
             sed -i 's/processor.target_sample_rate, src_quality);/processor.target_sample_rate, static_cast<int>(src_quality));/g' "$source"
           done
           sed -i 's/command.parameter.processing_mode);/static_cast<int>(command.parameter.processing_mode));/g' app/libraries/audio-core/renderer/command/command_processing_time_estimator.cpp
+          sed -i 's/name, type, params.rate/name, static_cast<int>(type), params.rate/' app/libraries/audio-core/sink/cubeb_sink.cpp
 
       - name: Set up Java 17 and Gradle cache
         uses: actions/setup-java@v4
