@@ -68,6 +68,9 @@ target_compile_options(mbedcrypto PRIVATE -Wno-everything)
 
 # Opus
 set(OPUS_INSTALL_CMAKE_CONFIG_MODULE OFF CACHE BOOL "Install Opus CMake package config module" FORCE)
+# Opus ARM .S sources are compiled by CMake as ASM; set the assembler flags globally
+# before adding the subdirectory so Clang receives -fPIC for every assembly object.
+set(CMAKE_ASM_FLAGS "${CMAKE_ASM_FLAGS} -fPIC")
 include_directories(SYSTEM "libraries/opus/include")
 add_subdirectory("libraries/opus")
 # Opus' AArch64 NEON assembly is linked into the Android shared library.
