@@ -72,6 +72,8 @@ include_directories(SYSTEM "libraries/opus/include")
 add_subdirectory("libraries/opus")
 # Opus' AArch64 NEON assembly is linked into the Android shared library.
 set_property(TARGET opus PROPERTY POSITION_INDEPENDENT_CODE ON)
+# CMake does not automatically add PIC flags to Opus' .S files on this toolchain.
+target_compile_options(opus PRIVATE "$<$<COMPILE_LANGUAGE:ASM>:-fPIC>")
 target_compile_definitions(opus PRIVATE OPUS_WILL_BE_SLOW=1) # libopus will warn when built without optimizations
 
 # Cubeb
